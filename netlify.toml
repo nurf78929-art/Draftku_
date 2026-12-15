@@ -1,0 +1,14 @@
+# Konfigurasi Netlify untuk Drafku
+# Situs statis murni: tanpa build command, folder publish = root proyek.
+
+[build]
+  publish = "."
+  command = ""
+
+# Header keamanan dasar
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

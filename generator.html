@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Dokumen — Drafku</title>
+  <meta name="description" content="Pilih template dokumen, isi formulir, pratinjau langsung, lalu unduh sebagai PDF atau Word.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/generator.css">
+</head>
+<body data-page="generator">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Drafku — beranda">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none"><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#D87355"/><path d="M10 8h8.5c3.6 0 6 2.4 6 6s-2.4 6-6 6H14v4h-4V8zm4 8h4.2c1.6 0 2.6-.8 2.6-2s-1-2-2.6-2H14v4z" fill="#FFFDFA"/></svg>
+        </span>
+        <span class="logo-text">Drafku</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="generator.html" class="nav-active">Template Dokumen</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary nav-cta" href="generator.html">Buat Dokumen</a>
+        <button type="button" class="nav-burger" aria-expanded="false" aria-label="Buka menu navigasi">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="gen-main container">
+
+    <!-- ============ PANEL KIRI: WIZARD ============ -->
+    <section class="gen-panel" aria-label="Langkah membuat dokumen">
+      <div class="gen-head">
+        <h1>Buat Dokumen</h1>
+        <p>Lima langkah mudah: pilih dokumen, pilih template, isi detail, periksa pratinjau, lalu unduh.</p>
+      </div>
+
+      <ol class="stepper" id="stepper">
+        <li data-step="1"><span class="stepper-dot">1</span><span class="stepper-label">Pilih Dokumen</span></li>
+        <li data-step="2"><span class="stepper-dot">2</span><span class="stepper-label">Pilih Template</span></li>
+        <li data-step="3"><span class="stepper-dot">3</span><span class="stepper-label">Isi Detail</span></li>
+        <li data-step="4"><span class="stepper-dot">4</span><span class="stepper-label">Pratinjau</span></li>
+        <li data-step="5"><span class="stepper-dot">5</span><span class="stepper-label">Unduh</span></li>
+      </ol>
+
+      <div class="wizard">
+
+        <!-- LANGKAH 1 -->
+        <section class="wstep" id="wstep-1" data-step="1">
+          <div class="wstep-head">
+            <h2>Langkah 1 — Pilih kategori dokumen</h2>
+            <p>Kategori menentukan template yang akan ditampilkan pada langkah berikutnya.</p>
+          </div>
+          <div class="wcat-grid" id="wizard-cats"></div>
+          <button type="button" class="link-btn" id="btn-all-templates">
+            Lewati — tampilkan semua template
+          </button>
+        </section>
+
+        <!-- LANGKAH 2 -->
+        <section class="wstep" id="wstep-2" data-step="2">
+          <div class="wstep-head wstep-head--row">
+            <div>
+              <h2 id="step2-title">Langkah 2 — Pilih template</h2>
+              <p id="step2-sub">Semua template tersedia di bawah ini.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-back-1">
+              <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/></svg>
+              Kembali
+            </button>
+          </div>
+          <div class="tpl-search">
+            <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="tpl-search" placeholder="Cari template, misal: permohonan, invoice..." aria-label="Cari template">
+          </div>
+          <div class="wtpl-grid" id="wizard-templates"></div>
+        </section>
+
+        <!-- LANGKAH 3 -->
+        <section class="wstep" id="wstep-3" data-step="3">
+          <div class="wstep-head wstep-head--row">
+            <div>
+              <h2 id="step3-title">Langkah 3 — Isi detail dokumen</h2>
+              <p id="step3-sub">Pratinjau di sisi kanan diperbarui otomatis saat Anda mengetik.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-change-tpl">
+              <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+              Ganti template
+            </button>
+          </div>
+
+          <div id="form-alert" class="form-alert" hidden></div>
+
+          <form id="doc-form" novalidate>
+            <div id="fields-wrap" class="fields-wrap"></div>
+
+            <div id="items-editor" class="items-editor" hidden>
+              <div class="items-head">
+                <h3>
+                  <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11.01"/><line x1="12" y1="11" x2="12" y2="11.01"/><line x1="16" y1="11" x2="16" y2="11.01"/><line x1="8" y1="15" x2="8" y2="15.01"/><line x1="12" y1="15" x2="12" y2="15.01"/><line x1="16" y1="15" x2="16" y2="15.01"/></svg>
+                  Daftar item
+                </h3>
+                <button type="button" class="btn btn-olive btn-sm" id="btn-add-item">
+                  <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Tambah baris
+                </button>
+              </div>
+              <p class="items-hint">Jumlah harga per baris, subtotal, pajak, dan total dihitung otomatis.</p>
+              <div id="items-rows" class="items-rows"></div>
+              <div id="items-summary" class="items-summary" hidden></div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="btn-back-2">
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/></svg>
+                Kembali
+              </button>
+              <button type="submit" class="btn btn-primary btn-lg" id="btn-generate">
+                Buat Dokumen
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- LANGKAH 4 -->
+        <section class="wstep" id="wstep-4" data-step="4">
+          <div class="wstep-head">
+            <h2>Langkah 4 — Periksa dan sunting</h2>
+            <p>Pratinjau dokumen Anda sudah tersusun. Baca ulang isinya sebelum diunduh.</p>
+          </div>
+          <div class="review-card" id="review-card"></div>
+          <div class="tips-card">
+            <h3>
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              Ingin mengubah isi dokumen langsung?
+            </h3>
+            <p>Aktifkan <strong>Mode Edit Teks</strong> pada panel pratinjau untuk menyunting dokumen seperti mengedit teks biasa. Jika Anda mengubah formulir setelahnya, pratinjau akan menanyakan apakah editan Anda ingin ditimpa.</p>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="btn-back-3">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/></svg>
+              Edit Detail Formulir
+            </button>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-to-download">
+              Lanjut ke Unduh
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- LANGKAH 5 -->
+        <section class="wstep" id="wstep-5" data-step="5">
+          <div class="wstep-head">
+            <h2>Langkah 5 — Unduh dokumen Anda</h2>
+            <p id="step5-sub">Pilih cara untuk menyimpan atau menggunakan dokumen ini.</p>
+          </div>
+          <div class="export-grid">
+            <button type="button" class="export-card" id="btn-export-pdf">
+              <span class="export-icon export-icon--pdf">
+                <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6"/></svg>
+              </span>
+              <span class="export-body"><strong>Unduh PDF</strong><small>File .pdf siap dibagikan</small></span>
+              <svg class="ic export-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <button type="button" class="export-card" id="btn-export-docx">
+              <span class="export-icon export-icon--docx">
+                <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6"/></svg>
+              </span>
+              <span class="export-body"><strong>Unduh Word</strong><small>File .docx dapat disunting</small></span>
+              <svg class="ic export-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <button type="button" class="export-card" id="btn-copy-text">
+              <span class="export-icon export-icon--copy">
+                <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </span>
+              <span class="export-body"><strong>Salin Teks</strong><small>Tempel di aplikasi apa pun</small></span>
+              <svg class="ic export-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>
+            </button>
+            <button type="button" class="export-card" id="btn-print">
+              <span class="export-icon export-icon--print">
+                <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 6,2 18,2 18,9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              </span>
+              <span class="export-body"><strong>Cetak</strong><small>Gunakan dialog cetak browser</small></span>
+              <svg class="ic export-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 6,2 18,2 18,9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            </button>
+          </div>
+          <p class="export-note" id="export-note">
+            <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Ekspor PDF dan Word memerlukan pustaka dari CDN. Bila koneksi tidak tersedia, fitur akan menggunakan cadangan: dialog cetak browser (untuk PDF) atau file Word (.doc).
+          </p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="btn-back-4">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/></svg>
+              Kembali
+            </button>
+            <button type="button" class="btn btn-olive" id="btn-start-over">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23,4 23,10 17,10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Buat Dokumen Lain
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <p class="gen-note">
+        <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Data yang Anda isikan hanya tersimpan sementara di browser ini (localStorage) dan tidak dikirim ke server mana pun.
+      </p>
+    </section>
+
+    <!-- ============ PANEL KANAN: PRATINJAU ============ -->
+    <aside class="preview-panel" id="preview-panel" aria-label="Pratinjau dokumen">
+      <div class="preview-toolbar">
+        <div class="preview-title">
+          <span class="preview-title-label">Pratinjau</span>
+          <strong id="preview-tpl-name">Belum ada dokumen</strong>
+        </div>
+        <div class="preview-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-edit-text" disabled aria-pressed="false">
+            <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+            <span id="edit-text-label">Edit Teks</span>
+          </button>
+          <button type="button" class="icon-btn preview-close" id="btn-close-preview" aria-label="Tutup pratinjau">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sync-bar" id="sync-bar" hidden>
+        <span>
+          <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Formulir berubah, tetapi Anda punya editan teks manual.
+        </span>
+        <div class="sync-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-keep-edit">Pertahankan Editan</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-sync-now">Perbarui dari Formulir</button>
+        </div>
+      </div>
+
+      <div class="paper-scroll">
+        <div class="paper-wrap" id="paper-wrap">
+          <div class="paper" id="paper" lang="id"></div>
+        </div>
+        <div class="preview-empty" id="preview-empty">
+          <span class="empty-ic">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          </span>
+          <h3>Pratinjau dokumen</h3>
+          <p>Pilih kategori dan template di panel kiri, lalu isi formulirnya. Dokumen Anda akan muncul di sini secara langsung.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="preview-backdrop" id="preview-backdrop"></div>
+    <button type="button" class="preview-fab" id="preview-fab" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      Lihat Pratinjau
+    </button>
+  </main>
+
+  <script src="js/templates.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/generator.js"></script>
+</body>
+</html>

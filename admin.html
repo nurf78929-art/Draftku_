@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Drafku</title>
+  <meta name="description" content="Dashboard admin demonstrasi Drafku: kelola template, kategori, dan microblog.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="admin" class="admin-body">
+
+  <!-- ============ LOGIN ============ -->
+  <div class="login-screen" id="login-screen">
+    <div class="login-card">
+      <a class="logo" href="index.html" aria-label="Drafku — beranda">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30" fill="none"><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#D87355"/><path d="M10 8h8.5c3.6 0 6 2.4 6 6s-2.4 6-6 6H14v4h-4V8zm4 8h4.2c1.6 0 2.6-.8 2.6-2s-1-2-2.6-2H14v4z" fill="#FFFDFA"/></svg>
+        </span>
+        <span class="logo-text">Drafku Admin</span>
+      </a>
+      <h1>Masuk ke Dashboard</h1>
+      <p class="login-sub">Kelola template, kategori, dan artikel microblog.</p>
+      <div class="login-error" id="login-error" hidden></div>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-user">Username</label>
+          <input type="text" id="login-user" autocomplete="username" placeholder="admin">
+        </div>
+        <div class="field">
+          <label for="login-pass">Password</label>
+          <input type="password" id="login-pass" autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="btn-login">Masuk</button>
+      </form>
+      <div class="login-demo">
+        <strong>Akun demonstrasi</strong>
+        <span>Username: <code>admin</code> · Password: <code>drafku123</code></span>
+      </div>
+      <p class="login-note">
+        <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Autentikasi ini hanya untuk demonstrasi dan tidak merupakan keamanan tingkat produksi.
+      </p>
+      <a class="login-back" href="index.html">&larr; Kembali ke situs utama</a>
+    </div>
+  </div>
+
+  <!-- ============ APLIKASI ADMIN ============ -->
+  <div class="admin-app" id="admin-app" hidden>
+
+    <aside class="admin-sidebar" aria-label="Menu admin">
+      <a class="logo logo--light" href="index.html">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none"><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#D87355"/><path d="M10 8h8.5c3.6 0 6 2.4 6 6s-2.4 6-6 6H14v4h-4V8zm4 8h4.2c1.6 0 2.6-.8 2.6-2s-1-2-2.6-2H14v4z" fill="#FFFDFA"/></svg>
+        </span>
+        <span class="logo-text">Drafku Admin</span>
+      </a>
+      <nav class="admin-nav" id="admin-nav">
+        <a href="#/dashboard" data-view="dashboard">
+          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="#/templates" data-view="templates">
+          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          Template
+        </a>
+        <a href="#/categories" data-view="categories">
+          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Kategori
+        </a>
+        <a href="#/microblog" data-view="microblog">
+          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+          Microblog
+        </a>
+        <a href="#/data" data-view="data">
+          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Data &amp; Cadangan
+        </a>
+      </nav>
+      <div class="sidebar-foot">
+        <a class="sidebar-link" href="index.html" target="_blank" rel="noopener">
+          <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Lihat Situs
+        </a>
+        <button type="button" class="sidebar-link sidebar-logout" id="btn-logout">
+          <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Keluar
+        </button>
+        <p class="sidebar-note">Data demo tersimpan di browser (localStorage), tidak tersinkron antar pengguna.</p>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1 id="admin-title">Dashboard</h1>
+          <p id="admin-subtitle" class="admin-subtitle">Ringkasan aktivitas dan data Drafku.</p>
+        </div>
+        <span class="chip chip--ink">
+          <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          admin (demo)
+        </span>
+      </div>
+
+      <div class="admin-banner" role="note">
+        <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>Seluruh perubahan tersimpan hanya di <strong>localStorage browser ini</strong> dan tidak tersinkron antar pengguna maupun perangkat. Autentikasi di halaman ini bersifat demonstrasi.</span>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section class="admin-view" id="view-dashboard">
+        <div class="stat-cards" id="dash-stats"></div>
+        <div class="dash-grid">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2>Aktivitas Terbaru</h2>
+            </div>
+            <ul class="activity-list" id="dash-activity"></ul>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2>Aksi Cepat</h2>
+            </div>
+            <div class="quick-actions" id="dash-quick"></div>
+            <div class="admin-card-foot" id="dash-tips">
+              <strong>Tips:</strong> template yang Anda buat di sini langsung tampil pada perpustakaan template publik di halaman generator dan landing page.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEMPLATE -->
+      <section class="admin-view" id="view-templates" hidden>
+        <div class="toolbar">
+          <div class="tpl-search admin-search">
+            <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="tpl-admin-search" placeholder="Cari template..." aria-label="Cari template">
+          </div>
+          <select id="tpl-admin-filter" class="select-inline" aria-label="Filter kategori"></select>
+          <button type="button" class="btn btn-primary" id="btn-add-template">
+            <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Template Baru
+          </button>
+        </div>
+        <div class="admin-card">
+          <div class="table-wrap" id="tpl-table"></div>
+        </div>
+      </section>
+
+      <!-- KATEGORI -->
+      <section class="admin-view" id="view-categories" hidden>
+        <div class="toolbar">
+          <p class="toolbar-info">Kategori menaungi template di perpustakaan publik. Kategori yang masih memiliki template tidak dapat dihapus.</p>
+          <button type="button" class="btn btn-primary" id="btn-add-category">
+            <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Kategori Baru
+          </button>
+        </div>
+        <div class="cat-admin-grid" id="cat-grid"></div>
+      </section>
+
+      <!-- MICROBLOG -->
+      <section class="admin-view" id="view-microblog" hidden>
+        <div class="toolbar">
+          <p class="toolbar-info">Artikel berstatus "Terbit" otomatis muncul pada bagian Update Terbaru di halaman depan.</p>
+          <button type="button" class="btn btn-primary" id="btn-add-post">
+            <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Tulis Artikel
+          </button>
+        </div>
+        <div class="admin-card">
+          <div class="table-wrap" id="post-table"></div>
+        </div>
+      </section>
+
+      <!-- DATA -->
+      <section class="admin-view" id="view-data" hidden>
+        <div class="dash-grid">
+          <div class="admin-card">
+            <div class="admin-card-head"><h2>Cadangkan Data</h2></div>
+            <p class="admin-card-body">Simpan seluruh data (kategori, template, artikel, aktivitas) sebagai berkas JSON. Berguna untuk memindahkan data antar browser atau menjaga cadangan sebelum eksperimen.</p>
+            <button type="button" class="btn btn-olive" id="btn-export-data">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Unduh JSON
+            </button>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-head"><h2>Pulihkan dari JSON</h2></div>
+            <p class="admin-card-body">Impor berkas cadangan JSON. Seluruh data saat ini akan digantikan oleh isi berkas.</p>
+            <input type="file" id="import-file" accept="application/json,.json" class="file-input" hidden>
+            <button type="button" class="btn btn-olive" id="btn-import-data">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Pilih Berkas JSON
+            </button>
+          </div>
+          <div class="admin-card admin-card--danger">
+            <div class="admin-card-head"><h2>Reset Data Demo</h2></div>
+            <p class="admin-card-body">Mengembalikan seluruh data ke kondisi awal bawaan Drafku. Template dan artikel buatan Anda akan dihapus.</p>
+            <button type="button" class="btn btn-danger" id="btn-reset-data">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23,4 23,10 17,10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Reset ke Bawaan
+            </button>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-head"><h2>Info Penyimpanan</h2></div>
+            <ul class="storage-info" id="storage-info"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/templates.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
